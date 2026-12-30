@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Manage personal and business finances, track income and expenses, and monitor your financial performance.">
+
+    <title>FINORA | Personal & Business Finance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/svg+xml" href="finora-mark.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <img class="brand-logo" src="finora-mark.svg" alt="FINORA logo">
+
+                <div>
+                    <h2>FINORA</h2>
+                    <span>Your money. Your control.</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">WORKSPACE</div>
+
+            <nav class="navigation">
+
+                <button class="nav-item active" data-view="dashboard">
+                    <span class="nav-icon">◫</span>
+                    Dashboard
+                </button>
+
+                <button class="nav-item" data-view="transactions">
+                    <span class="nav-icon">⇄</span>
+                    Transactions
+                </button>
+
+                <button class="nav-item" data-view="add">
+                    <span class="nav-icon">＋</span>
+                    Add Transaction
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-help">
+                    <div class="help-icon">✦</div>
+                    <h3>Stay in control</h3>
+                    <p>Keep track of your money and make better financial decisions.</p>
+                </div>
+
+                <div class="sidebar-footer">
+                    <span class="status-dot"></span>
+                    Your data is stored locally
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="menu-toggle" id="menuToggle">☰</button>
+
+                    <div>
+                        <p class="breadcrumb">Workspace / <span id="breadcrumbName">Dashboard</span></p>
+                        <h1 id="pageTitle">Financial Overview</h1>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="date-display">
+                        <span>◷</span>
+                        <span id="currentDate"></span>
+                    </div>
+
+                    <button class="primary-button top-add-button" data-view="add">
+                        ＋ Add Transaction
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD VIEW -->
+
+            <section class="page-view active-view" id="dashboardView">
+
+                <div class="welcome-section">
+                    <div>
+                        <h2>Your money, clearly organised.</h2>
+                        <p>Here's what's happening with your finances.</p>
+                    </div>
+
+                    <button class="secondary-button" id="exportDashboard">
+                        ↓ Export Records
+                    </button>
+                </div>
+
+
+                <!-- OVERALL SUMMARY -->
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Financial Overview</h3>
+                        <p>Your combined financial position</p>
+                    </div>
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <article class="stat-card balance-card">
+
+                        <div class="stat-top">
+                            <span>Total Balance</span>
+                            <span class="stat-icon">◈</span>
+                        </div>
+
+                        <h2 id="totalBalance">₦0.00</h2>
+
+                        <p class="stat-description">Income minus expenses</p>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Total Income</span>
+                            <span class="stat-icon income-icon">↗</span>
+                        </div>
+
+                        <h2 id="totalIncome">₦0.00</h2>
+
+                        <p class="stat-description">All recorded income</p>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Total Expenses</span>
+                            <span class="stat-icon expense-icon">↘</span>
+                        </div>
+
+                        <h2 id="totalExpenses">₦0.00</h2>
+
+                        <p class="stat-description">All recorded expenses</p>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Transactions</span>
+                            <span class="stat-icon transaction-icon">▤</span>
+                        </div>
+
+                        <h2 id="totalTransactions">0</h2>
+
+                        <p class="stat-description">Recorded transactions</p>
+
+                    </article>
+
+                </div>
+
+
+                <!-- PERSONAL AND BUSINESS SUMMARY -->
+
+                <div class="section-heading section-heading-space">
+
+                    <div>
+                        <h3>Finance Breakdown</h3>
+                        <p>See how your personal and business finances compare.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="finance-grid">
+
+                    <article class="finance-card personal-card">
+
+                        <div class="finance-card-header">
+                            <div class="finance-symbol personal-symbol">P</div>
+
+                            <div>
+                                <h3>Personal Finance</h3>
+                                <span>Your individual finances</span>
+                            </div>
+                        </div>
+
+                        <div class="finance-details">
+
+                            <div>
+                                <span>Income</span>
+                                <strong id="personalIncome">₦0.00</strong>
+                            </div>
+
+                            <div>
+                                <span>Expenses</span>
+                                <strong id="personalExpenses">₦0.00</strong>
+                            </div>
+
+                            <div class="finance-balance">
+                                <span>Balance</span>
+                                <strong id="personalBalance">₦0.00</strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="finance-card business-card">
+
+                        <div class="finance-card-header">
+                            <div class="finance-symbol business-symbol">B</div>
+
+                            <div>
+                                <h3>Business Finance</h3>
+                                <span>Your business finances</span>
+                            </div>
+                        </div>
+
+                        <div class="finance-details">
+
+                            <div>
+                                <span>Income</span>
+                                <strong id="businessIncome">₦0.00</strong>
+                            </div>
+
+                            <div>
+                                <span>Expenses</span>
+                                <strong id="businessExpenses">₦0.00</strong>
+                            </div>
+
+                            <div class="finance-balance">
+                                <span>Balance</span>
+                                <strong id="businessBalance">₦0.00</strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- CHARTS -->
+
+                <div class="section-heading section-heading-space">
+
+                    <div>
+                        <h3>Financial Reports</h3>
+                        <p>Understand your income and spending patterns.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="reports-grid">
+
+                    <article class="report-card">
+
+                        <div class="report-header">
+                            <div>
+                                <h3>Income vs Expenses</h3>
+                                <p>Monthly financial activity</p>
+                            </div>
+
+                            <span class="report-badge">6 months</span>
+                        </div>
+
+                        <div class="chart-legend">
+                            <span><i class="legend-income"></i> Income</span>
+                            <span><i class="legend-expense"></i> Expenses</span>
+                        </div>
+
+                        <div class="monthly-chart" id="monthlyChart"></div>
+
+                    </article>
+
+
+                    <article class="report-card">
+
+                        <div class="report-header">
+                            <div>
+                                <h3>Expense Categories</h3>
+                                <p>Where your money goes</p>
+                            </div>
+                        </div>
+
+                        <div id="categoryBreakdown" class="category-breakdown">
+
+                            <div class="empty-chart">
+                                Your expense categories will appear here.
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- RECENT TRANSACTIONS -->
+
+                <div class="section-heading section-heading-space">
+
+                    <div>
+                        <h3>Recent Transactions</h3>
+                        <p>Your latest financial activities.</p>
+                    </div>
+
+                    <button class="text-button" data-view="transactions">
+                        View all transactions →
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>TRANSACTION</th>
+                                <th>TYPE</th>
+                                <th>FINANCE</th>
+                                <th>DATE</th>
+                                <th>AMOUNT</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentTransactions"></tbody>
+
+                    </table>
+
+                    <div class="empty-state" id="recentEmpty">
+                        <div class="empty-icon">▤</div>
+                        <h3>No transactions yet</h3>
+                        <p>Start by adding your first income or expense.</p>
+                        <button class="primary-button" data-view="add">Add Transaction</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRANSACTIONS VIEW -->
+
+            <section class="page-view" id="transactionsView">
+
+                <div class="welcome-section">
+                    <div>
+                        <h2>Transaction Management</h2>
+                        <p>View, search, edit and manage your financial records.</p>
+                    </div>
+
+                    <button class="primary-button" data-view="add">
+                        ＋ New Transaction
+                    </button>
+                </div>
+
+
+                <div class="filter-panel">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="search" id="searchInput" placeholder="Search transactions...">
+                    </div>
+
+
+                    <select id="financeFilter">
+                        <option value="All">All Finances</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Business">Business</option>
+                    </select>
+
+
+                    <select id="typeFilter">
+                        <option value="All">All Types</option>
+                        <option value="Income">Income</option>
+                        <option value="Expense">Expense</option>
+                    </select>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>TRANSACTION</th>
+                                <th>CATEGORY</th>
+                                <th>FINANCE TYPE</th>
+                                <th>PAYMENT</th>
+                                <th>DATE</th>
+                                <th>AMOUNT</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionTable"></tbody>
+
+                    </table>
+
+                    <div class="empty-state" id="transactionEmpty">
+                        <div class="empty-icon">▤</div>
+                        <h3>No transactions found</h3>
+                        <p>Add a transaction or adjust your search filters.</p>
+                    </div>
+
+                </div>
+
+                <div class="table-footer">
+                    <span id="transactionCount">Showing 0 transactions</span>
+                </div>
+
+            </section>
+
+
+            <!-- ADD / EDIT TRANSACTION VIEW -->
+
+            <section class="page-view" id="addView">
+
+                <div class="welcome-section">
+                    <div>
+                        <h2 id="formHeading">Add New Transaction</h2>
+                        <p>Record your income or expenses accurately.</p>
+                    </div>
+                </div>
+
+
+                <div class="form-layout">
+
+                    <div class="form-card">
+
+                        <form id="transactionForm">
+
+                            <div class="form-section-title">
+                                <h3>Transaction Information</h3>
+                                <p>Enter the details of your financial activity.</p>
+                            </div>
+
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+                                    <label for="transactionType">Transaction Type *</label>
+
+                                    <select id="transactionType" required>
+                                        <option value="Income">Income</option>
+                                        <option value="Expense">Expense</option>
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="financeType">Finance Type *</label>
+
+                                    <select id="financeType" required>
+                                        <option value="Personal">Personal</option>
+                                        <option value="Business">Business</option>
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group full-width">
+                                    <label for="transactionName">Transaction Description *</label>
+
+                                    <input
+                                        type="text"
+                                        id="transactionName"
+                                        placeholder="e.g. Monthly Salary, Shop Rent, Product Sales"
+                                        maxlength="100"
+                                        required
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="transactionAmount">Amount (₦) *</label>
+
+                                    <input
+                                        type="number"
+                                        id="transactionAmount"
+                                        placeholder="Enter amount"
+                                        min="0.01"
+                                        step="0.01"
+                                        required
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="transactionCategory">Category *</label>
+
+                                    <select id="transactionCategory" required></select>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="paymentMethod">Payment Method *</label>
+
+                                    <select id="paymentMethod" required>
+                                        <option value="">Select payment method</option>
+                                        <option value="Cash">Cash</option>
+                                        <option value="Bank Transfer">Bank Transfer</option>
+                                        <option value="POS">POS</option>
+                                        <option value="Card">Card</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="transactionDate">Transaction Date *</label>
+
+                                    <input type="date" id="transactionDate" required>
+                                </div>
+
+
+                                <div class="form-group full-width">
+                                    <label for="transactionNote">Additional Note (Optional)</label>
+
+                                    <textarea
+                                        id="transactionNote"
+                                        rows="3"
+                                        maxlength="300"
+                                        placeholder="Add any additional information..."
+                                    ></textarea>
+                                </div>
+
+                            </div>
+
+
+                            <div class="form-actions">
+
+                                <button type="button" class="secondary-button" id="cancelEdit">
+                                    Cancel
+                                </button>
+
+                                <button type="submit" class="primary-button" id="submitButton">
+                                    Save Transaction
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+
+                    <aside class="form-info-card">
+
+                        <div class="info-symbol">✦</div>
+
+                        <h3>Keep your records accurate.</h3>
+
+                        <p>
+                            Recording your financial activities consistently
+                            helps you understand your spending, monitor income
+                            and make informed decisions.
+                        </p>
+
+                        <div class="info-divider"></div>
+
+                        <h4>Quick reminders</h4>
+
+                        <ul>
+                            <li>Choose the correct finance type.</li>
+                            <li>Enter the accurate transaction amount.</li>
+                            <li>Select the appropriate category.</li>
+                            <li>Use the correct transaction date.</li>
+                        </ul>
+
+                    </aside>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="app-footer">
+                <p>FINORA © 2026. Personal & Business Finance Management.</p>
+                <span>Built for better financial decisions.</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- NOTIFICATION -->
+
+    <div class="toast" id="toast"></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
